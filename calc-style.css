@@ -123,4 +123,8 @@ body {
   .current {
     font-size: 2.2rem;
   }
+  .btn.func {
+  background: #a5a5b0;
+  color: #111118;
+  }
 }
