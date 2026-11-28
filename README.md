@@ -2,7 +2,7 @@
 
 A basic calculator built with HTML, CSS, and JavaScript, as part of the CodeAlpha Frontend Development internship (Task 2).
 
-![Calculator screenshot](calculator .jpg)
+![Calculator screenshot](calculator.jpg)
 
 ## Features
 
