@@ -58,7 +58,7 @@ CodeAlpha_Calculator/
 **Ayushman Verma**, MCA (Integrated), Gurugram University
 
 - GitHub: [ayuVcoder](https://github.com/ayuVcoder)
-- LinkedIn: [Ayushman Verma](PASTE_YOUR_LINKEDIN_URL_HERE)
+- LinkedIn: [Ayushman Verma](https://www.linkedin.com/in/ayuvcoder-ayushman)
 
 ## 🖼️ Screenshot
 
