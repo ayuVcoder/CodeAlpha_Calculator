@@ -1,33 +1,65 @@
-# CodeAlpha Calculator
+# 🧮 Calculator | CodeAlpha Frontend Internship – Task 2
 
-A basic calculator built with HTML, CSS, and JavaScript, as part of the CodeAlpha Frontend Development internship (Task 2).
+A sleek, responsive calculator with keyboard support and calculation history, built with HTML, CSS and JavaScript for the **CodeAlpha Frontend Development Internship**.
 
-![Calculator screenshot](calculator.jpg)
+**🔗 Live demo:** https://ayuvcoder.github.io/CodeAlpha_Calculator/
 
-## Features
+## ✨ Features
 
-- Addition, subtraction, multiplication, and division
-- Sign toggle (+/−) and percentage (%)
-- Clear (AC) and decimal input
-- Division by zero shows an error
-- Keyboard support: number keys, operators, Enter for equals, Backspace, and Escape to clear
-- Dark theme, responsive for phones and desktops
+- Addition, subtraction, multiplication and division, plus percentage (%) and sign toggle (+/−)
+- Clickable ⌫ backspace and AC clear
+- Live display with a running expression line, thousand separators and auto-shrinking digits for long numbers
+- History panel showing recent calculations, with a clear button
+- Division by zero shows a friendly error instead of breaking
+- Full keyboard support, with the matching on-screen button lighting up
+- Dark theme, responsive from phones to desktops
 
-## Live Demo
+## ⌨️ Keyboard Shortcuts
 
-https://ayuvcoder.github.io/CodeAlpha_Calculator/
+| Key | Action |
+|-----|--------|
+| `0`–`9`, `.` | Enter numbers |
+| `+` `-` `*` `/` | Operators |
+| `Enter` | Calculate |
+| `Backspace` | Delete last digit |
+| `Escape` | Clear all |
 
-## Files
+## ✅ Task Requirements
 
-- `index.html`: page structure and buttons
-- `calc-style.css`: dark theme and layout
-- `calc-logic.js`: calculation and keyboard handling
+- [x] Basic calculator using HTML, CSS and JavaScript
+- [x] All arithmetic operations: +, −, ×, ÷
+- [x] Buttons and display screen UI
+- [x] Handles input, clearing and real-time results
+- [x] Bonus: keyboard support and styling enhancements
 
-## How to Run
+## 🛠️ Built With
+
+- HTML5
+- CSS3 (custom properties, Grid, Flexbox, media queries)
+- Vanilla JavaScript, no frameworks or libraries
+
+## 📁 Project Structure
+
+```
+CodeAlpha_Calculator/
+├── index.html      # page structure and buttons
+├── calc-style.css  # dark theme and responsive layout
+├── calc-logic.js   # calculation, history and keyboard handling
+└── README.md
+```
+
+## 🚀 Run Locally
 
 1. Download or clone this repository.
-2. Open `index.html` in any web browser.
+2. Open `index.html` in any web browser. No build step is needed.
 
-## Technologies
+## 👤 Author
 
-HTML5, CSS3, JavaScript
+**Ayushman Verma**, MCA (Integrated), Gurugram University
+
+- GitHub: [ayuVcoder](https://github.com/ayuVcoder)
+- LinkedIn: [Ayushman Verma](PASTE_YOUR_LINKEDIN_URL_HERE)
+
+## 🖼️ Screenshot
+
+![Calculator in desktop view](screenshot.png)
