@@ -1,6 +1,11 @@
 const currentDisplay = document.getElementById("current");
 const previousDisplay = document.getElementById("previous");
-const buttonGrid = document.querySelector(".buttons");
+const buttonGrid = document.querySelector(".calculator");
+const historyList = document.getElementById("history-list");
+const clearHistoryBtn = document.getElementById("clear-history");
+
+const HISTORY_KEY = "calcHistory";
+const MAX_HISTORY = 5;
 
 let currentValue = "0";
 let previousValue = "";
@@ -14,11 +19,89 @@ const operatorSymbols = {
   "/": "÷"
 };
 
+// Loads saved history from the browser, or starts empty
+function loadHistory() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(HISTORY_KEY));
+    return Array.isArray(saved) ? saved : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+let calcHistory = loadHistory();
+
+function saveHistory() {
+  try {
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(calcHistory));
+  } catch (e) {
+    // Storage unavailable, so history will only last until the page is closed
+  }
+}
+
+function renderHistory() {
+  historyList.textContent = "";
+
+  if (calcHistory.length === 0) {
+    const empty = document.createElement("li");
+    empty.className = "history-empty";
+    empty.textContent = "No calculations yet.";
+    historyList.appendChild(empty);
+    return;
+  }
+
+  calcHistory.forEach((item) => {
+    const li = document.createElement("li");
+
+    const expression = document.createElement("span");
+    expression.className = "history-expression";
+    expression.textContent = item.expression;
+
+    const result = document.createElement("span");
+    result.className = "history-result";
+    result.textContent = item.result;
+
+    li.append(expression, result);
+    historyList.appendChild(li);
+  });
+}
+
+function addToHistory(expression, result) {
+  calcHistory.unshift({ expression, result });
+  calcHistory = calcHistory.slice(0, MAX_HISTORY);
+  saveHistory();
+  renderHistory();
+}
+
+function clearHistory() {
+  calcHistory = [];
+  saveHistory();
+  renderHistory();
+}
+
+// Adds commas to the whole-number part only, and keeps decimals and a trailing dot as typed
+function formatNumber(value) {
+  if (value === "Error") return value;
+
+  const [intPart, decPart] = value.split(".");
+  const sign = intPart.startsWith("-") ? "-" : "";
+  const digits = intPart.replace("-", "");
+  const withCommas = digits.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+
+  return sign + withCommas + (decPart !== undefined ? "." + decPart : "");
+}
+
 function updateDisplay() {
-  currentDisplay.textContent = currentValue;
+  const shown = formatNumber(currentValue);
+  currentDisplay.textContent = shown;
+
+  // Shrink the font as the number gets longer
+  currentDisplay.classList.toggle("shrink-1", shown.length > 8);
+  currentDisplay.classList.toggle("shrink-2", shown.length > 11);
+  currentDisplay.classList.toggle("shrink-3", shown.length > 14);
 
   if (operator) {
-    previousDisplay.textContent = `${previousValue} ${operatorSymbols[operator]}`;
+    previousDisplay.textContent = `${formatNumber(previousValue)} ${operatorSymbols[operator]}`;
   } else {
     previousDisplay.textContent = "";
   }
@@ -103,7 +186,17 @@ function chooseOperator(op) {
 
 function equals() {
   if (operator === null) return;
+
+  // Build the expression before calculate() changes the values
+  const expression = `${formatNumber(previousValue)} ${operatorSymbols[operator]} ${formatNumber(currentValue)}`;
+
   calculate();
+
+  // Only successful results go into history, not errors
+  if (currentValue !== "Error") {
+    addToHistory(expression, formatNumber(currentValue));
+  }
+
   updateDisplay();
 }
 
@@ -169,21 +262,38 @@ buttonGrid.addEventListener("click", (event) => {
   handleInput(button.dataset.value);
 });
 
-// Keyboard support
+// Clear history button
+clearHistoryBtn.addEventListener("click", clearHistory);
+
+// Flashes the on-screen button that matches a key press
+function flashButton(value) {
+  const button = document.querySelector(`[data-value="${value}"]`);
+  if (!button) return;
+  button.classList.add("pressed");
+  setTimeout(() => button.classList.remove("pressed"), 120);
+}
+
+// Keyboard support, with a flash on the matching on-screen button
 document.addEventListener("keydown", (event) => {
   const key = event.key;
+  let value = null;
 
   if (/^[0-9.+\-*/]$/.test(key)) {
-    event.preventDefault();
-    handleInput(key);
+    value = key;
   } else if (key === "Enter" || key === "=") {
-    event.preventDefault();
-    handleInput("=");
+    value = "=";
   } else if (key === "Escape") {
-    handleInput("AC");
+    value = "AC";
   } else if (key === "Backspace") {
-    handleInput("Backspace");
+    value = "Backspace";
   }
+
+  if (value === null) return;
+
+  event.preventDefault();
+  flashButton(value);
+  handleInput(value);
 });
 
 updateDisplay();
+renderHistory();
