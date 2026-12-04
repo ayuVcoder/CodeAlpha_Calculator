@@ -3,43 +3,69 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CodeAlpha Calculator</title>
+  <title>Calculator | CodeAlpha Task 2</title>
+  <meta name="description" content="A dark-theme calculator with keyboard support, built for the CodeAlpha Frontend Internship.">
+  <meta property="og:title" content="Calculator | CodeAlpha Task 2">
+  <meta property="og:description" content="A dark-theme calculator with keyboard support, built for the CodeAlpha Frontend Internship.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ayuvcoder.github.io/CodeAlpha_Calculator/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧮</text></svg>">
   <link rel="stylesheet" href="calc-style.css">
 </head>
 <body>
-  <main class="calculator">
-    <div class="display">
-      <div id="previous" class="previous"></div>
-      <div id="current" class="current">0</div>
-    </div>
+  <header class="site-header">
+    <h1>Calculator</h1>
+  </header>
 
-    <div class="buttons">
-      <button class="btn clear" data-value="AC">AC</button>
-      <button class="btn func" data-value="negate">+/−</button>
-      <button class="btn func" data-value="percent">%</button>
-      <button class="btn op" data-value="/">÷</button>
+  <div class="layout">
+    <main class="calculator">
+      <div class="display">
+        <button class="backspace" data-value="Backspace" aria-label="Delete last digit">⌫</button>
+        <div id="previous" class="previous"></div>
+        <div id="current" class="current" aria-live="polite">0</div>
+      </div>
 
-      <button class="btn num" data-value="7">7</button>
-      <button class="btn num" data-value="8">8</button>
-      <button class="btn num" data-value="9">9</button>
-      <button class="btn op" data-value="*">×</button>
+      <div class="buttons">
+        <button class="btn clear" data-value="AC" aria-label="Clear all">AC</button>
+        <button class="btn func" data-value="negate" aria-label="Toggle sign">+/−</button>
+        <button class="btn func" data-value="percent" aria-label="Percent">%</button>
+        <button class="btn op" data-value="/" aria-label="Divide">÷</button>
 
-      <button class="btn num" data-value="4">4</button>
-      <button class="btn num" data-value="5">5</button>
-      <button class="btn num" data-value="6">6</button>
-      <button class="btn op" data-value="-">−</button>
+        <button class="btn num" data-value="7" aria-label="Seven">7</button>
+        <button class="btn num" data-value="8" aria-label="Eight">8</button>
+        <button class="btn num" data-value="9" aria-label="Nine">9</button>
+        <button class="btn op" data-value="*" aria-label="Multiply">×</button>
 
-      <button class="btn num" data-value="1">1</button>
-      <button class="btn num" data-value="2">2</button>
-      <button class="btn num" data-value="3">3</button>
-      <button class="btn op" data-value="+">+</button>
+        <button class="btn num" data-value="4" aria-label="Four">4</button>
+        <button class="btn num" data-value="5" aria-label="Five">5</button>
+        <button class="btn num" data-value="6" aria-label="Six">6</button>
+        <button class="btn op" data-value="-" aria-label="Subtract">−</button>
 
-      <button class="btn num" data-value="0">0</button>
-      <button class="btn num" data-value=".">.</button>
-      <button class="btn equals" data-value="=">=</button>
-    </div>
-  </main>
-  
+        <button class="btn num" data-value="1" aria-label="One">1</button>
+        <button class="btn num" data-value="2" aria-label="Two">2</button>
+        <button class="btn num" data-value="3" aria-label="Three">3</button>
+        <button class="btn op" data-value="+" aria-label="Add">+</button>
+
+        <button class="btn num" data-value="0" aria-label="Zero">0</button>
+        <button class="btn num" data-value="." aria-label="Decimal point">.</button>
+        <button class="btn equals" data-value="=" aria-label="Equals">=</button>
+      </div>
+    </main>
+
+    <aside class="history" aria-label="Calculation history">
+      <div class="history-header">
+        <h2>History</h2>
+        <button id="clear-history" class="history-clear" aria-label="Clear history">Clear</button>
+      </div>
+      <ul id="history-list" class="history-list"></ul>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <p>Built for CodeAlpha Frontend Internship · Task 2 · Ayushman Verma</p>
+    <p><a href="https://github.com/ayuVcoder" target="_blank" rel="noopener">GitHub: ayuVcoder</a></p>
+  </footer>
+
   <script src="calc-logic.js"></script>
 </body>
 </html>
